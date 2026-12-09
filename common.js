@@ -10,6 +10,7 @@
   window.setLang=l=>{lang=l;localStorage.setItem("lang",l);apply();};
   document.addEventListener("DOMContentLoaded",()=>{ const b=document.getElementById("lang"); if(b) b.onclick=()=>setLang(lang==="ar"?"en":"ar"); apply(); });
   window.fmt=n=>Number(n).toLocaleString(lang==="ar"?"ar-EG":"en-US");
+  window.api=async b=>{const r=await fetch(TWIN_CONFIG.api,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({error:'bad'}));if(!r.ok)throw new Error(j.error||r.status);return j;};
   window.b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
   window.b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
 })();

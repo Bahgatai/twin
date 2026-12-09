@@ -15,16 +15,14 @@
 <div id="res" style="display:none"><p class="ok" data-ar="توأمك جاهز" data-en="Your twin is ready">توأمك جاهز</p>
 <p data-ar="لينك التوأم (ابعته لعملاءك):" data-en="Twin link (share with clients):">لينك التوأم (ابعته لعملاءك):</p><p><a id="tl" href="#"></a></p>
 <a class="btn" id="dl" href="#" data-ar="افتح صفحة التحكم" data-en="Open control page">افتح صفحة التحكم</a>
-<p style="font-size:13px;color:#5f6b7a;margin-top:12px" data-ar="ملحوظة: النسخة الأولى بتحفظ المحادثات في المتصفح اللي فتحت منه التوأم. الربط بالواتساب وقاعدة البيانات هي الخطوة الجاية." data-en="Note: this first version stores chats in the browser that opened the twin. WhatsApp and database connection come next.">ملحوظة: النسخة الأولى بتحفظ المحادثات في المتصفح اللي فتحت منه التوأم. الربط بالواتساب وقاعدة البيانات هي الخطوة الجاية.</p></div>
+<p style="font-size:13px;color:#5f6b7a;margin-top:12px" data-ar="احفظ لينك صفحة التحكم، هو الوحيد اللي بيفتح محادثاتك. الربط المباشر بواتساب هو الخطوة الجاية." data-en="Save the control page link: it is the only way to open your chats. Direct WhatsApp connection comes next.">احفظ لينك صفحة التحكم، هو الوحيد اللي بيفتح محادثاتك. الربط المباشر بواتساب هو الخطوة الجاية.</p></div>
 </div></div>
 <script src="config.js"></script><script src="common.js"></script><script src="engine.js"></script>
 <script>
-document.getElementById("f").onsubmit=e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(e.target));
- const id="t"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
- const cfg={id,name:fd.name,wa:fd.wa,activity:fd.activity,questions:fd.questions.split("\n").map(s=>s.trim()).filter(Boolean)};
- localStorage.setItem("twin:"+id,JSON.stringify(cfg));
- const base=location.href.replace(/setup\.html.*$/,"");const tl=base+"t.html#"+b64e(cfg);
- const a=document.getElementById("tl");a.href=tl;a.textContent=tl.length>70?tl.slice(0,70)+"...":tl;
- document.getElementById("dl").href="dash.html#"+id;e.target.style.display="none";document.getElementById("res").style.display="block";
- localStorage.setItem("last_twin",id);};
+document.getElementById("f").onsubmit=async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(e.target));
+ let t;try{t=await api({action:"create_twin",name:fd.name,wa:fd.wa,activity:fd.activity,questions:fd.questions.split("\n").map(s=>s.trim()).filter(Boolean)});}catch(x){alert("حصلت مشكلة. حاول تاني.");return;}
+ const base=location.href.replace(/setup\.html.*$/,"");const tl=base+"t.html#"+t.id;
+ const a=document.getElementById("tl");a.href=tl;a.textContent=tl;
+ document.getElementById("dl").href="dash.html#"+t.id+"."+t.owner_key;e.target.style.display="none";document.getElementById("res").style.display="block";
+ localStorage.setItem("owner:"+t.id,t.owner_key);};
 </script></body></html>

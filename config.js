@@ -10,9 +10,8 @@ window.TWIN_CONFIG = {
       name: { ar: "دفعة واحدة", en: "One-time" },
       desc: { ar: "ادفع مرة واحدة وخلاص", en: "Pay once, done" } }
   ],
-  // الدفع بإيزي كاش: لازم نقطة اتصال (backend) بتنده على EasyKash بمفتاح الـAPI السري.
-  // فاضية = الدفع مش متوصل، والصفحة بتوري صفحة تأكيد فقط ومفيش فلوس بتتاخد.
-  payEndpoint: "",
+  // الـbackend (Supabase Edge Function): الدفع بإيزي كاش + حفظ التوائم والمحادثات. الأسعار الفعلية بتتحط كمان في السيرفر (twin-api: PRICES).
+  api: "https://stducvaawmqtjcmsfreg.supabase.co/functions/v1/twin-api",
   // رقم واتساب للتواصل (فاضي = مش ظاهر)
   contactWhatsapp: ""
 };

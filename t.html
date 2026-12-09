@@ -4,14 +4,9 @@
 <div class="inp"><input id="in" data-ar="اكتب رسالتك..." data-en="Type your message..." data-ph placeholder="اكتب رسالتك..." autocomplete="off"><button id="send" data-ar="إرسال" data-en="Send">إرسال</button></div></div></div></div>
 <script src="config.js"></script><script src="common.js"></script><script src="engine.js"></script>
 <script>
-let cfg;try{cfg=b64d(location.hash.slice(1));}catch(e){document.body.innerHTML="<p style='padding:30px'>لينك غير صالح</p>";throw e}
-document.getElementById("tn").textContent="توأم "+cfg.name;
-const key="convs:"+cfg.id;const all=()=>JSON.parse(localStorage.getItem(key)||"[]");
-let conv=TwinEngine.newConv(cfg);
-function save(){const a=all().filter(c=>c.id!==conv.id);a.push(conv);localStorage.setItem(key,JSON.stringify(a));}
-const msgs=document.getElementById("msgs"),inp=document.getElementById("in");
-function add(c,t){const d=document.createElement("div");d.className="m "+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;conv.msgs.push({r:c,t,ts:Date.now()});save();}
-add("bot",TwinEngine.greet(cfg));
-function send(){const t=inp.value.trim();if(!t)return;inp.value="";add("me",t);setTimeout(()=>add("bot",TwinEngine.reply(cfg,conv,t)),400);}
+const tid=location.hash.slice(1);let cfg=null,conv,msgs=document.getElementById("msgs"),inp=document.getElementById("in");
+function add(c,t){const d=document.createElement("div");d.className="m "+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;conv.msgs.push({r:c,t,ts:Date.now()});api({action:"save_conv",twin_id:tid,conv}).catch(()=>{});}
+api({action:"get_twin",id:tid}).then(r=>{cfg=r.cfg;cfg.id=tid;document.getElementById("tn").textContent="توأم "+cfg.name;conv=TwinEngine.newConv(cfg);add("bot",TwinEngine.greet(cfg));}).catch(()=>{document.querySelector(".box").innerHTML="<p>لينك غير صالح</p>";});
+function send(){const t=inp.value.trim();if(!t||!cfg)return;inp.value="";add("me",t);setTimeout(()=>add("bot",TwinEngine.reply(cfg,conv,t)),400);}
 document.getElementById("send").onclick=send;inp.onkeydown=e=>{if(e.key==="Enter")send();};
 </script></body></html>

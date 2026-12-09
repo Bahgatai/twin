@@ -14,13 +14,13 @@
 <script>
 const q=new URLSearchParams(location.search);const pkg=TWIN_CONFIG.packages.find(p=>p.id===q.get("pkg"))||TWIN_CONFIG.packages[0];
 function r(){const l=L();document.getElementById("sum").innerHTML=`<b>${pkg.name[l]}</b><div class="price">${fmt(pkg.price)} <small>${l==="ar"?"جنيه":"EGP"}${pkg.monthly?` + ${fmt(pkg.monthly)} / ${l==="ar"?"شهر":"month"}`:""}</small></div>`;
- document.getElementById("mode").innerHTML=TWIN_CONFIG.payEndpoint?(l==="ar"?"هتتحول لصفحة دفع إيزي كاش الآمنة.":"You'll be redirected to EasyKash's secure payment page."):(l==="ar"?"<b>الدفع لسه مش متوصل.</b> الزر هيسجل طلبك ويوريك صفحة التأكيد، ومفيش أي فلوس بتتاخد.":"<b>Payment is not connected yet.</b> The button records your order and shows the confirmation page. No money is taken.");}
+ document.getElementById("mode").innerHTML=TWIN_CONFIG.api?(l==="ar"?"هتتحول لصفحة دفع إيزي كاش الآمنة.":"You'll be redirected to EasyKash's secure payment page."):(l==="ar"?"<b>الدفع لسه مش متوصل.</b> الزر هيسجل طلبك ويوريك صفحة التأكيد، ومفيش أي فلوس بتتاخد.":"<b>Payment is not connected yet.</b> The button records your order and shows the confirmation page. No money is taken.");}
 document.addEventListener("langchange",r);r();
 document.getElementById("f").onsubmit=async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(e.target));
  const order={ref:"ORD"+Date.now().toString(36).toUpperCase(),pkg:pkg.id,price:pkg.price,monthly:pkg.monthly,...fd,ts:Date.now(),paid:false};
  localStorage.setItem("order",JSON.stringify(order));
- if(!TWIN_CONFIG.payEndpoint){location.href="confirm.html?ref="+order.ref+"&mode=test";return;}
  document.getElementById("go").disabled=true;
- try{const res=await fetch(TWIN_CONFIG.payEndpoint,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({...order,redirectUrl:location.origin+location.pathname.replace("pay.html","confirm.html")+"?ref="+order.ref})});
-  const j=await res.json();if(!j.url)throw 0;location.href=j.url;}catch(x){document.getElementById("err").textContent=L()==="ar"?"حصلت مشكلة في الدفع. حاول تاني.":"Payment error. Try again.";document.getElementById("go").disabled=false;}};
+ try{const ru=location.protocol==="https:"?location.origin+location.pathname.replace("pay.html","confirm.html"):"https://xn--hhbaf.vip/";
+  const j=await api({action:"pay",pkg:pkg.id,name:fd.name,email:fd.email,mobile:fd.mobile,redirectUrl:ru});
+  localStorage.setItem("order",JSON.stringify({...order,ref:j.ref}));location.href=j.url;}catch(x){document.getElementById("err").textContent=L()==="ar"?"حصلت مشكلة في الدفع. حاول تاني.":"Payment error. Try again.";document.getElementById("go").disabled=false;}};
 </script></body></html>
