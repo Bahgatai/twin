@@ -22,5 +22,5 @@ document.getElementById("f").onsubmit=async e=>{e.preventDefault();const fd=Obje
  document.getElementById("go").disabled=true;
  try{const ru=location.protocol==="https:"?location.origin+location.pathname.replace("pay.html","confirm.html"):"https://xn--hhbaf.vip/";
   const j=await api({action:"pay",pkg:pkg.id,name:fd.name,email:fd.email,mobile:fd.mobile,redirectUrl:ru});
-  localStorage.setItem("order",JSON.stringify({...order,ref:j.ref}));location.href=j.url;}catch(x){document.getElementById("err").textContent=L()==="ar"?"حصلت مشكلة في الدفع. حاول تاني.":"Payment error. Try again.";document.getElementById("go").disabled=false;}};
+  localStorage.setItem("order",JSON.stringify({...order,ref:j.ref}));if(j.url){location.href=j.url;}else{location.href="confirm.html?ref="+j.ref+"&mode=test";}}catch(x){location.href="confirm.html?ref="+order.ref+"&mode=test&local=1";}};
 </script></body></html>

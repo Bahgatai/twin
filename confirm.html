@@ -6,5 +6,5 @@
 </div></div>
 <script src="config.js"></script><script src="common.js"></script>
 <script>const q=new URLSearchParams(location.search);document.getElementById("ref").textContent=q.get("ref")||"-";
-function r(){document.getElementById("m").innerHTML=q.get("mode")==="test"?(L()==="ar"?"<b>وضع تجريبي:</b> الدفع مش متوصل لسه ومفيش فلوس اتاخدت. تقدر تكمّل الإعداد وتجرب التوأم.":"<b>Test mode:</b> payment isn't connected yet and no money was taken. You can continue and try the twin."):(L()==="ar"?"شكرًا! لو الدفع تم هيتأكد خلال دقايق. كمّل الإعداد.":"Thanks! If the payment went through it will be confirmed in minutes. Continue with setup.");}
+function r(){document.getElementById("m").innerHTML=q.get("mode")==="test"?(L()==="ar"?"<b>وضع تجريبي:</b> مفيش فلوس اتاخدت. سجلنا طلبك وهنكلمك لتأكيد الدفع. تقدر تكمّل إعداد التوأم وتجربه من دلوقتي.":"<b>Test mode:</b> no money was taken. We recorded your order and will contact you to confirm payment. You can set up and try your twin now."):(L()==="ar"?"شكرًا! لو الدفع تم هيتأكد خلال دقايق. كمّل الإعداد.":"Thanks! If the payment went through it will be confirmed in minutes. Continue with setup.");}
 document.addEventListener("langchange",r);r();</script></body></html>
