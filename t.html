@@ -1,0 +1,17 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>التوأم | مهم.vip</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="logo" href="./">مهم.vip</a><button class="lang" id="lang">English</button></div></header>
+<div class="wrap"><div class="box"><div class="notice" data-ar="<b>ديمو مبرمج، مش موديل ذكاء اصطناعي حي.</b> التوأم بيمشي على أسئلة صاحب المكتب." data-en="<b>Scripted demo, not a live AI model.</b> The twin follows the owner's questions."><b>ديمو مبرمج، مش موديل ذكاء اصطناعي حي.</b> التوأم بيمشي على أسئلة صاحب المكتب.</div>
+<div class="chat"><div class="top"><span id="tn"></span></div><div class="msgs" id="msgs"></div>
+<div class="inp"><input id="in" data-ar="اكتب رسالتك..." data-en="Type your message..." data-ph placeholder="اكتب رسالتك..." autocomplete="off"><button id="send" data-ar="إرسال" data-en="Send">إرسال</button></div></div></div></div>
+<script src="config.js"></script><script src="common.js"></script><script src="engine.js"></script>
+<script>
+let cfg;try{cfg=b64d(location.hash.slice(1));}catch(e){document.body.innerHTML="<p style='padding:30px'>لينك غير صالح</p>";throw e}
+document.getElementById("tn").textContent="توأم "+cfg.name;
+const key="convs:"+cfg.id;const all=()=>JSON.parse(localStorage.getItem(key)||"[]");
+let conv=TwinEngine.newConv(cfg);
+function save(){const a=all().filter(c=>c.id!==conv.id);a.push(conv);localStorage.setItem(key,JSON.stringify(a));}
+const msgs=document.getElementById("msgs"),inp=document.getElementById("in");
+function add(c,t){const d=document.createElement("div");d.className="m "+c;d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;conv.msgs.push({r:c,t,ts:Date.now()});save();}
+add("bot",TwinEngine.greet(cfg));
+function send(){const t=inp.value.trim();if(!t)return;inp.value="";add("me",t);setTimeout(()=>add("bot",TwinEngine.reply(cfg,conv,t)),400);}
+document.getElementById("send").onclick=send;inp.onkeydown=e=>{if(e.key==="Enter")send();};
+</script></body></html>

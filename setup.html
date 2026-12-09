@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إعداد التوأم | مهم.vip</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="logo" href="./">مهم.vip</a><button class="lang" id="lang">English</button></div></header>
+<div class="wrap"><div class="box card">
+<h2 data-ar="إعداد توأمك" data-en="Set up your twin">إعداد توأمك</h2>
+<form class="f" id="f">
+<label data-ar="اسمك أو اسم مكتبك" data-en="Your name or office name">اسمك أو اسم مكتبك</label><input name="name" required>
+<label data-ar="رقم الواتساب" data-en="WhatsApp number">رقم الواتساب</label><input name="wa" required inputmode="tel">
+<label data-ar="نوع النشاط" data-en="Business type">نوع النشاط</label>
+<select name="activity"><option>وكيل عقاري</option><option>سمسار</option><option>مطور عقاري</option><option>أخرى</option></select>
+<label data-ar="أسئلة التأهيل (سؤال في كل سطر)" data-en="Qualifying questions (one per line)">أسئلة التأهيل (سؤال في كل سطر)</label>
+<textarea name="questions" rows="5">تشتري ولا بتدور على إيجار؟
+في أنهي منطقة؟
+ميزانيتك تقريبًا كام؟
+إمتى ناوي تتحرك؟</textarea>
+<p><button class="btn" data-ar="اعمل التوأم" data-en="Create twin">اعمل التوأم</button></p></form>
+<div id="res" style="display:none"><p class="ok" data-ar="توأمك جاهز" data-en="Your twin is ready">توأمك جاهز</p>
+<p data-ar="لينك التوأم (ابعته لعملاءك):" data-en="Twin link (share with clients):">لينك التوأم (ابعته لعملاءك):</p><p><a id="tl" href="#"></a></p>
+<a class="btn" id="dl" href="#" data-ar="افتح صفحة التحكم" data-en="Open control page">افتح صفحة التحكم</a>
+<p style="font-size:13px;color:#5f6b7a;margin-top:12px" data-ar="ملحوظة: النسخة الأولى بتحفظ المحادثات في المتصفح اللي فتحت منه التوأم. الربط بالواتساب وقاعدة البيانات هي الخطوة الجاية." data-en="Note: this first version stores chats in the browser that opened the twin. WhatsApp and database connection come next.">ملحوظة: النسخة الأولى بتحفظ المحادثات في المتصفح اللي فتحت منه التوأم. الربط بالواتساب وقاعدة البيانات هي الخطوة الجاية.</p></div>
+</div></div>
+<script src="config.js"></script><script src="common.js"></script><script src="engine.js"></script>
+<script>
+document.getElementById("f").onsubmit=e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(e.target));
+ const id="t"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+ const cfg={id,name:fd.name,wa:fd.wa,activity:fd.activity,questions:fd.questions.split("\n").map(s=>s.trim()).filter(Boolean)};
+ localStorage.setItem("twin:"+id,JSON.stringify(cfg));
+ const base=location.href.replace(/setup\.html.*$/,"");const tl=base+"t.html#"+b64e(cfg);
+ const a=document.getElementById("tl");a.href=tl;a.textContent=tl.length>70?tl.slice(0,70)+"...":tl;
+ document.getElementById("dl").href="dash.html#"+id;e.target.style.display="none";document.getElementById("res").style.display="block";
+ localStorage.setItem("last_twin",id);};
+</script></body></html>

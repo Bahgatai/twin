@@ -1,0 +1,16 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة التحكم | مهم.vip</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="logo" href="./">مهم.vip</a><button class="lang" id="lang">English</button></div></header>
+<div class="wrap" style="padding-top:20px"><h2 data-ar="لوحة التحكم" data-en="Control panel">لوحة التحكم</h2>
+<div class="notice" data-ar="المحادثات هنا من نفس المتصفح اللي اتفتح فيه التوأم (النسخة الأولى بدون قاعدة بيانات)." data-en="Chats shown here come from the same browser that opened the twin (first version, no database).">المحادثات هنا من نفس المتصفح اللي اتفتح فيه التوأم (النسخة الأولى بدون قاعدة بيانات).</div>
+<p id="who"></p><p><a id="tw" class="btn sec" href="#" data-ar="افتح التوأم" data-en="Open twin">افتح التوأم</a> <button class="btn" onclick="render()" data-ar="تحديث" data-en="Refresh">تحديث</button></p>
+<table><thead><tr><th data-ar="العميل / الحالة" data-en="Client / status">العميل / الحالة</th><th data-ar="الإجابات" data-en="Answers">الإجابات</th><th data-ar="المعاينة" data-en="Viewing">المعاينة</th><th data-ar="المحادثة" data-en="Chat">المحادثة</th></tr></thead><tbody id="rows"></tbody></table></div>
+<script src="config.js"></script><script src="common.js"></script>
+<script>
+const id=location.hash.slice(1)||localStorage.getItem("last_twin");const cfg=JSON.parse(localStorage.getItem("twin:"+id)||"null");
+if(!cfg){document.getElementById("who").textContent="مفيش توأم في المتصفح ده. اعمل واحد من صفحة الإعداد.";}else{
+document.getElementById("who").innerHTML="<b>"+esc(cfg.name)+"</b> · "+esc(cfg.activity)+" · "+esc(cfg.wa);
+document.getElementById("tw").href=location.href.replace(/dash\.html.*$/,"")+"t.html#"+b64e(cfg);}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){const a=JSON.parse(localStorage.getItem("convs:"+id)||"[]").sort((x,y)=>y.started-x.started);
+document.getElementById("rows").innerHTML=a.length?a.map(c=>`<tr><td>${esc(c.name||"-")}<br><span class="tag">${c.state==="done"?"محجوز":c.state==="qualify"?"بيجاوب":"جاري"}</span></td><td>${Object.entries(c.answers).map(([k,v])=>esc(k)+": <b>"+esc(v)+"</b>").join("<br>")}</td><td>${esc(c.booking||"-")}</td><td>${c.msgs.map(m=>(m.r==="me"?"عميل: ":"توأم: ")+esc(m.t)).join("<br>")}</td></tr>`).join(""):"<tr><td colspan=4>لسه مفيش محادثات</td></tr>";}
+render();setInterval(render,4000);
+</script></body></html>

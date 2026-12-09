@@ -1,0 +1,10 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تأكيد | مهم.vip</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="logo" href="./">مهم.vip</a><button class="lang" id="lang">English</button></div></header>
+<div class="wrap"><div class="box card" style="text-align:center">
+<h2 data-ar="تم تسجيل طلبك" data-en="Order recorded">تم تسجيل طلبك</h2>
+<p id="m"></p><p>رقم الطلب / Ref: <b id="ref"></b></p>
+<a class="btn" id="next" href="setup.html" data-ar="كمّل إعداد التوأم" data-en="Continue to twin setup">كمّل إعداد التوأم</a>
+</div></div>
+<script src="config.js"></script><script src="common.js"></script>
+<script>const q=new URLSearchParams(location.search);document.getElementById("ref").textContent=q.get("ref")||"-";
+function r(){document.getElementById("m").innerHTML=q.get("mode")==="test"?(L()==="ar"?"<b>وضع تجريبي:</b> الدفع مش متوصل لسه ومفيش فلوس اتاخدت. تقدر تكمّل الإعداد وتجرب التوأم.":"<b>Test mode:</b> payment isn't connected yet and no money was taken. You can continue and try the twin."):(L()==="ar"?"شكرًا! لو الدفع تم هيتأكد خلال دقايق. كمّل الإعداد.":"Thanks! If the payment went through it will be confirmed in minutes. Continue with setup.");}
+document.addEventListener("langchange",r);r();</script></body></html>
