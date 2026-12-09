@@ -1,20 +1,20 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الدفع | مهم.vip</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="logo" href="./">مهم.vip</a><button class="lang" id="lang">English</button></div></header>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سجّل اهتمامك | مهم.vip</title><link rel="stylesheet" href="style.css"></head><body><header><div class="wrap"><a class="logo" href="./">مهم.vip</a><button class="lang" id="lang">English</button></div></header>
 <div class="wrap"><div class="box card">
-<h2 data-ar="إتمام الطلب" data-en="Checkout">إتمام الطلب</h2>
+<h2 data-ar="سجّل اهتمامك" data-en="Join the waitlist">سجّل اهتمامك</h2>
 <div id="sum" class="card" style="margin-bottom:10px"></div>
 <div class="notice" id="mode"></div>
 <form class="f" id="f">
 <label data-ar="الاسم" data-en="Name">الاسم</label><input name="name" required>
 <label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label><input name="email" type="email" required>
 <label data-ar="رقم الموبايل" data-en="Mobile">رقم الموبايل</label><input name="mobile" required inputmode="tel" pattern="[0-9+ ]{10,15}">
-<p><button class="btn" type="submit" id="go" data-ar="ادفع بإيزي كاش" data-en="Pay with EasyKash">ادفع بإيزي كاش</button></p>
+<p><button class="btn" type="submit" id="go" data-ar="سجّل اهتمامي" data-en="Register my interest">سجّل اهتمامي</button></p>
 <div id="err" style="color:#b3261e"></div>
 </form></div></div>
 <script src="config.js"></script><script src="common.js"></script>
 <script>
 const q=new URLSearchParams(location.search);const pkg=TWIN_CONFIG.packages.find(p=>p.id===q.get("pkg"))||TWIN_CONFIG.packages[0];
 function r(){const l=L();document.getElementById("sum").innerHTML=`<b>${pkg.name[l]}</b><div class="price">${fmt(pkg.price)} <small>${l==="ar"?"جنيه":"EGP"}${pkg.monthly?` + ${fmt(pkg.monthly)} / ${l==="ar"?"شهر":"month"}`:""}</small></div>`;
- document.getElementById("mode").innerHTML=TWIN_CONFIG.api?(l==="ar"?"هتتحول لصفحة دفع إيزي كاش الآمنة.":"You'll be redirected to EasyKash's secure payment page."):(l==="ar"?"<b>الدفع لسه مش متوصل.</b> الزر هيسجل طلبك ويوريك صفحة التأكيد، ومفيش أي فلوس بتتاخد.":"<b>Payment is not connected yet.</b> The button records your order and shows the confirmation page. No money is taken.");}
+ document.getElementById("mode").innerHTML=(l==="ar"?"<b>الدفع لسه مش مفعّل.</b> سجّل بياناتك وهنكلمك أول ما نفتح. مفيش أي مبلغ بيتاخد دلوقتي.":"<b>Payment is not active yet.</b> Leave your details and we will contact you when we open. No amount is taken now.");}
 document.addEventListener("langchange",r);r();
 document.getElementById("f").onsubmit=async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(e.target));
  const order={ref:"ORD"+Date.now().toString(36).toUpperCase(),pkg:pkg.id,price:pkg.price,monthly:pkg.monthly,...fd,ts:Date.now(),paid:false};
